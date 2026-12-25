@@ -25,6 +25,35 @@
     ["exporter_survey_sample",1999,556,"exporting firms","March exporter survey","Sample size only","earlyexporters"],
     ["exporters_customs_top_obstacle",1999,31,"percent","Exporting firms citing customs rules as their strongest export constraint","Reported obstacle. Different measure from bribe requests or payments","earlyexporters"]
   ],
+  "period_cpi": [[2000,4.7],[2001,null],[2002,3.7],[2003,3.3],[2004,3.2],[2005,3.2],[2006,3.2],[2007,3.5],[2008,3.5],[2009,3.3],[2010,3.4],[2011,3.4]],
+  "period_referrals": [
+    [2007,8,"referralseven"],
+    [2008,6,"referraleight"],
+    [2009,null,null],
+    [2010,13,"referralten"],
+    [2011,8,"referraleleven"],
+    [2012,6,"referraltwelve"]
+  ],
+  "period_context": [
+    ["court_criminal_referrals","2000–2006",null,"cases","Cases sent to the Minister of Justice by the prosecutor at the Court of Accounts","No consistently verified count included for these years","financialcode"],
+    ["integrity_survey_households",2001,1000,"households","Quota sample of household heads, October–November","Sample size only","integritypoll"],
+    ["integrity_survey_firms","early 2000s",400,"businesses","Quota sample, 320 formal and 80 informal establishments","Sample size only. Household and firm fieldwork were separate","integritypoll"],
+    ["integrity_firms_corruption_very_important","early 2000s",94,"percent","Firm respondents rating public-sector corruption a very important development obstacle","Perception. No direct transaction measure","integritypoll"],
+    ["integrity_households_corruption_very_important",2001,72,"percent","Household respondents rating public-sector corruption a very important national problem","Perception. UN tabulation of the integrity survey","undpsurvey"],
+    ["gcb_household_bribery",2006,60,"percent","Main-city respondents reporting a payment by themselves or someone in their household in the prior 12 months","Main cities only. Keep separate from national and service-user measures","earlygcbfigure"],
+    ["gcb_morocco_sample",2006,516,"respondents","Face-to-face main-city interviews, 5–6 August","Sample size only. No rural coverage","earlygcb"],
+    ["gcb_morocco_sample",2008,500,"respondents","Urban face-to-face interviews from 26 November to 12 December","Published in 2009 edition. No rural coverage","urbanbarometer"],
+    ["gcb_government_ineffective",2008,64,"percent","Urban respondents rating government anti-corruption action ineffective","2009 edition, published weighted result. Perception only","urbanbarometer"],
+    ["gcb_household_bribery",2008,null,"percent","Household payments, 2009 Global Corruption Barometer edition","Morocco excluded for over 80 percent don't-know responses to Q5","urbanbarometer"],
+    ["gcb_service_bribery",2010,null,"percent","Service contact and payments, 2010 Global Corruption Barometer edition","Morocco excluded from main payment tables because of unusually low reported service contact","contactgap"],
+    ["icpc_health_used_corruption",2011,30,"percent (approximate)","ICPC interviews in five cities. Includes bribery and use of influential contacts to access care","June report date. Broader question and narrower geography than 2024 Afrobarometer","healtharchive"],
+    ["icpc_health_reported_corruption",2011,1,"percent (strict upper bound)","All people interviewed in the ICPC diagnostic","Under 1 percent, exact value unavailable. Reported an act of corruption","healtharchive"],
+    ["cajac_complaints","2009-01 to 2010-05",536,"complaints","Complaints to Transparency Maroc's legal assistance centre","Channel and reporting-period count. Some complaints concern other governance problems","complaintsarchive"],
+    ["cajac_followed_up","2009-01 to 2010-05",299,"cases","CAJAC cases followed up within its remit","Follow-up count. No outcome or conviction inference","complaintsarchive"],
+    ["party_accounts_filed",2011,21,"parties","Legally constituted parties among 35 that submitted accounts","Filing coverage. No inference about corruption among filers or non-filers","partyarchive"],
+    ["bribery_subgroup_series","2000–2012",null,"percent","Sex, region and urban–rural residence","No harmonised annual breakdown in the sources extracted",null],
+    ["referral_final_judgments","2000–2012",null,"cases","Court of Accounts referrals followed to a final criminal judgment","No linked annual disposition series recovered",null]
+  ],
   "context": [
     ["gcb_service_bribery",2019,31,"percent","Users of at least one of six services in prior 12 months","gcb"],
     ["arabbarometer_prevalence",2018,71,"percent","Adult respondents reporting corruption to a medium or large extent in state institutions","arab"],

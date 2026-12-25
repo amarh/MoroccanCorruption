@@ -22,7 +22,7 @@ DATA = json.loads((ROOT / 'report/evidence.json').read_text(encoding='utf-8'))
 NUMBERS = {key: number for number, key in enumerate(SOURCES, 1)}
 ROUTES = {'fr': '', 'ar': 'ar/', 'en': 'en/'}
 LANG_NAMES = {'fr': 'Français', 'ar': 'العربية', 'en': 'English'}
-SECTIONS = ('summary', 'introduction', 'methods', 'before-2000', 'history', 'society', 'political-economy', 'recommendations', 'conclusion')
+SECTIONS = ('summary', 'introduction', 'methods', 'before-2000', '2000-2012', 'history', 'society', 'political-economy', 'recommendations', 'conclusion')
 SOURCE_RE = re.compile(r'\s*\[@([a-z]+)\]')
 COPY = {
     'fr': {
@@ -30,6 +30,8 @@ COPY = {
         'sources': 'Sources', 'annex': 'Annexe statistique', 'year': 'Année', 'score': 'Valeur',
         'pdf': 'Télécharger le PDF', 'word': 'Télécharger le document Word', 'scope': 'Archives et observations de 1994 à 2025',
         'legacy': ('Premiers scores du Maroc dans l’IPC', ('Année', 'Score sur 10', 'Rang / pays', 'Sources'), 'Non couvert'),
+        'period': ('Indicateurs de 2000 à 2012', ('Année', 'Score IPC', 'Paiement GCB¹', 'Saisines pénales²')),
+        'period_note': '¹ Paiement déclaré par le ménage, Baromètre mondial de la corruption. Ligne 2009 selon l’édition du Baromètre, terrain en 2008. ² Affaires transmises au ministre de la Justice par le parquet de la Cour des comptes.',
         'charts': {
             'cpi': ('Indice de perception de la corruption, 2012–2025', 'Échelle de 0 à 100. Un score plus élevé indique une meilleure perception du secteur public. Axe de 30 à 50.', ['cpiarchive', 'cpi']),
             'services': ('Paiements de pots-de-vin déclarés par service, 2024', 'Part des personnes en contact avec chaque service qui déclarent avoir payé un pot-de-vin dans les douze mois précédents.', ['afro', 'afrofield']),
@@ -41,6 +43,8 @@ COPY = {
         'sources': 'المصادر', 'annex': 'الملحق الإحصائي', 'year': 'السنة', 'score': 'القيمة',
         'pdf': 'تنزيل PDF', 'word': 'تنزيل مستند Word', 'scope': 'أرشيف ومشاهدات من 1994 إلى 2025',
         'legacy': ('أولى درجات المغرب في مؤشر مدركات الفساد', ('السنة', 'الدرجة من 10', 'الرتبة / البلدان', 'المصادر'), 'غير مشمول'),
+        'period': ('مؤشرات مختارة من 2000 إلى 2012', ('السنة', 'درجة المؤشر', 'دفع الرشوة¹', 'الإحالات الجنائية²')),
+        'period_note': '¹ مدفوعات الأسر المصرّح بها في البارومتر العالمي للفساد. يشير صف 2009 إلى سنة الإصدار، والعمل الميداني أُجري في 2008. ² القضايا التي أحالتها النيابة العامة لدى المجلس الأعلى للحسابات على وزير العدل.',
         'charts': {
             'cpi': ('مؤشر مدركات الفساد من 2012 إلى 2025', 'المقياس من صفر إلى مئة. وتشير الدرجة الأعلى إلى صورة أفضل عن نزاهة القطاع العام. المحور من 30 إلى 50.', ['cpiarchive', 'cpi']),
             'services': ('مدفوعات الرشوة المصرّح بها حسب الخدمة في 2024', 'نسبة من أفادوا بدفع رشوة من بين من تعاملوا مع كل خدمة خلال الاثني عشر شهراً السابقة.', ['afro', 'afrofield']),
@@ -52,6 +56,8 @@ COPY = {
         'sources': 'Sources', 'annex': 'Statistical appendix', 'year': 'Year', 'score': 'Value',
         'pdf': 'Download PDF', 'word': 'Download Word report', 'scope': 'Archives and observations from 1994 to 2025',
         'legacy': ('Morocco’s first CPI scores', ('Year', 'Score out of 10', 'Rank / countries', 'Sources'), 'No coverage'),
+        'period': ('Selected indicators, 2000–2012', ('Year', 'CPI score', 'GCB bribe payment¹', 'Criminal referrals²')),
+        'period_note': '¹ Reported household payments in the Global Corruption Barometer. The 2009 row refers to the edition year, with fieldwork in 2008. ² Cases sent to the Minister of Justice by the prosecutor at the Court of Accounts.',
         'charts': {
             'cpi': ('Corruption Perceptions Index, 2012–2025', 'Scale of 0 to 100. A higher score indicates a cleaner perceived public sector. The axis spans 30 to 50.', ['cpiarchive', 'cpi']),
             'services': ('Reported bribe payments by service, 2024', 'Share of respondents who had contact with each service and reported paying a bribe in the preceding 12 months.', ['afro', 'afrofield']),
@@ -81,6 +87,20 @@ def chart_rows(key, lang):
             value = f'{score:.1f}'.replace('.', ',') if lang == 'fr' else f'{score:.1f}'
             rows.append((year, value, f'{rank}/{total}', str(count)))
         return headers, rows
+    if key == 'period':
+        _, headers = COPY[lang]['period']
+        referrals = {year: count for year, count, _ in DATA['period_referrals'] if count is not None}
+        payment = next(value for name, year, value, *_ in DATA['period_context']
+                       if name == 'gcb_household_bribery' and year == 2006)
+        rows = []
+        for year, score in DATA['period_cpi']:
+            value = f'{score:.1f}/10' if score is not None else '—'
+            if lang == 'fr':
+                value = value.replace('.', ',')
+            rate = (f'{payment} %' if lang == 'fr' else f'{payment}%') if year == 2006 else '—'
+            rows.append((year, value, rate, str(referrals.get(year, '—'))))
+        rows.append((2012, f'{dict(DATA["cpi"])[2012]}/100', '—', str(referrals[2012])))
+        return headers, rows
     if key == 'services':
         name = {'fr': 'Service', 'ar': 'الخدمة', 'en': 'Service'}[lang]
         index = {'en': 2, 'fr': 3, 'ar': 4}[lang]
@@ -100,6 +120,13 @@ def web_body(value):
     keys = SOURCE_RE.findall(value)
     plain = escape(SOURCE_RE.sub('', value))
     return re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', plain) + web_refs(keys)
+
+
+def historical_table_refs(key):
+    if key == 'legacy':
+        return [row[-1] for row in DATA['legacy_cpi']]
+    return ['periodcpi', 'cpirst', 'earlygcbfigure',
+            *[source for _, _, source in DATA['period_referrals'] if source]]
 
 
 def web_table(key, lang):
@@ -128,10 +155,13 @@ def write_web(lang, title, subtitle, sections):
     for key, (heading, lines) in zip(SECTIONS, sections):
         parts.append(f'<section id="{key}"><h2>{escape(heading)}</h2>')
         for line in lines:
-            if line == '@table legacy':
-                caption, _, _ = copy['legacy']
-                refs = web_refs(row[-1] for row in DATA['legacy_cpi'])
-                parts.append(f'<h3>{escape(caption)}{refs}</h3>{web_table("legacy", lang)}')
+            if line.startswith('@table '):
+                table = line.split()[1]
+                caption = copy[table][0]
+                refs = web_refs(historical_table_refs(table))
+                parts.append(f'<h3>{escape(caption)}{refs}</h3>{web_table(table, lang)}')
+                if note := copy.get(f'{table}_note'):
+                    parts.append(f'<p>{escape(note)}</p>')
             elif line.startswith('@figure '):
                 figure = line.split()[1]
                 caption, note, refs = copy['charts'][figure]
@@ -305,11 +335,14 @@ def write_word(lang, title, subtitle, sections):
     for heading, lines in sections:
         doc.add_heading(heading, 1)
         for line in lines:
-            if line == '@table legacy':
-                heading = doc.add_heading(copy['legacy'][0], 2)
-                notes.add(heading, [row[-1] for row in DATA['legacy_cpi']])
-                headers, rows = chart_rows('legacy', lang)
+            if line.startswith('@table '):
+                table = line.split()[1]
+                heading = doc.add_heading(copy[table][0], 2)
+                notes.add(heading, historical_table_refs(table))
+                headers, rows = chart_rows(table, lang)
                 word_table(doc, headers, rows, rtl)
+                if note := copy.get(f'{table}_note'):
+                    doc.add_paragraph(note, 'Caption')
             elif line.startswith('@figure '):
                 figure = line.split()[1]
                 caption, note, keys = copy['charts'][figure]
@@ -366,6 +399,19 @@ def write_data():
                              'Original release. Different source mix and country coverage. Break with 2012 methodology',
                              SOURCES[source][1]])
         for key, year, value, unit, denominator, note, source in DATA['early_context']:
+            writer.writerow([key, year, value, unit, denominator, note, SOURCES[source][1] if source else ''])
+        for year, score in DATA['period_cpi']:
+            note = ('Original scale and method. Constituent sources can change between releases' if score is not None
+                    else 'Morocco absent from the 2001 edition')
+            writer.writerow(['legacy_cpi', year, score, 'points out of 10', 'Perceived public-sector corruption',
+                             note, SOURCES['periodcpi' if score is not None else 'cpigap'][1]])
+        for year, count, source in DATA['period_referrals']:
+            note = ('Administrative output. Referral year, no inference about convictions or incidence' if source
+                    else 'Count not verified in the annual report')
+            writer.writerow(['court_criminal_referrals', year, count, 'cases',
+                             'Cases sent to Minister of Justice by the prosecutor at the Court of Accounts',
+                             note, SOURCES[source][1] if source else ''])
+        for key, year, value, unit, denominator, note, source in DATA['period_context']:
             writer.writerow([key, year, value, unit, denominator, note, SOURCES[source][1] if source else ''])
 
 
