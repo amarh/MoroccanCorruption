@@ -6,6 +6,25 @@
     ["health",37,"Public health care","Soins publics","الرعاية الصحية العمومية"],
     ["documents",28,"Government documents","Documents administratifs","الوثائق الإدارية"]
   ],
+  "legacy_cpi": [
+    [1998,3.7,50,85,3,1.8,"legacycpi"],
+    [1999,4.1,45,99,4,1.7,"legacycpinext"]
+  ],
+  "early_context": [
+    ["national_corruption_rate","before 2000",null,"percent","National population","No comparable national incidence rate located",null],
+    ["pre2000_household_subgroup_rate","before 2000",null,"percent","Sex, region and urban–rural groups","No comparable disaggregation located",null],
+    ["enforcement_case_series","before 2000",null,"count","Complaints, investigations and final judgments","No consistent series linking stages located","auditarchive"],
+    ["legacy_cpi_gap","1995–1997",null,"points out of 10","Morocco","No Morocco CPI score in the releases for these years",null],
+    ["press_poll_widespread_lower_bound",1994,90,"percent (strict lower bound)","Sunergia poll respondents for Télé-plus","Over 90%, exact value and sample documentation unavailable in cited review","earlypolls"],
+    ["press_poll_widespread_lower_bound",1998,90,"percent (strict lower bound)","Sunergia poll respondents for La Vie économique","Over 90%, exact value and sample documentation unavailable in cited review","earlypolls"],
+    ["press_poll_gave_for_entitlement",1998,60.2,"percent","Respondents for La Vie économique reporting that they gave something often or rarely to obtain an entitlement","Survey weights and a 12-month period unavailable in cited review","earlypolls"],
+    ["press_poll_gave_for_favour",1998,28.8,"percent","Respondents for La Vie économique reporting that they gave something often or rarely to obtain a favour","Survey weights and a 12-month period unavailable in cited review","earlypolls"],
+    ["telemark_poll_sample",1998,200,"respondents","Executives and businesspeople interviewed by telephone in February","Sample size only. Separate from Sunergia","earlypolls"],
+    ["private_sector_assessment_sample",1998,370,"enterprises","Two field surveys in seven cities in March–April","Sample size only. Results published in 1999","earlyfirms"],
+    ["customs_bribe_payment_press",1999,15,"percent","Press-reported survey of 370 firms; customs question denominator unverified","1999 is the publication year of the cited press report. Secondary-source benchmark","earlypolls"],
+    ["exporter_survey_sample",1999,556,"exporting firms","March exporter survey","Sample size only","earlyexporters"],
+    ["exporters_customs_top_obstacle",1999,31,"percent","Exporting firms citing customs rules as their strongest export constraint","Reported obstacle. Different measure from bribe requests or payments","earlyexporters"]
+  ],
   "context": [
     ["gcb_service_bribery",2019,31,"percent","Users of at least one of six services in prior 12 months","gcb"],
     ["arabbarometer_prevalence",2018,71,"percent","Adult respondents reporting corruption to a medium or large extent in state institutions","arab"],

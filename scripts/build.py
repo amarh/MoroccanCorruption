@@ -22,13 +22,14 @@ DATA = json.loads((ROOT / 'report/evidence.json').read_text(encoding='utf-8'))
 NUMBERS = {key: number for number, key in enumerate(SOURCES, 1)}
 ROUTES = {'fr': '', 'ar': 'ar/', 'en': 'en/'}
 LANG_NAMES = {'fr': 'Français', 'ar': 'العربية', 'en': 'English'}
-SECTIONS = ('summary', 'introduction', 'methods', 'history', 'society', 'political-economy', 'recommendations', 'conclusion')
+SECTIONS = ('summary', 'introduction', 'methods', 'before-2000', 'history', 'society', 'political-economy', 'recommendations', 'conclusion')
 SOURCE_RE = re.compile(r'\s*\[@([a-z]+)\]')
 COPY = {
     'fr': {
         'contents': 'Sommaire', 'data': 'Données du graphique', 'csv': 'Données (CSV)',
         'sources': 'Sources', 'annex': 'Annexe statistique', 'year': 'Année', 'score': 'Valeur',
-        'pdf': 'Télécharger le PDF', 'word': 'Télécharger le document Word', 'scope': 'Bilan historique et données de 2007 à 2025',
+        'pdf': 'Télécharger le PDF', 'word': 'Télécharger le document Word', 'scope': 'Archives et observations de 1994 à 2025',
+        'legacy': ('Premiers scores du Maroc dans l’IPC', ('Année', 'Score sur 10', 'Rang / pays', 'Sources'), 'Non couvert'),
         'charts': {
             'cpi': ('Indice de perception de la corruption, 2012–2025', 'Échelle de 0 à 100. Un score plus élevé indique une meilleure perception du secteur public. Axe de 30 à 50.', ['cpiarchive', 'cpi']),
             'services': ('Paiements de pots-de-vin déclarés par service, 2024', 'Part des personnes en contact avec chaque service qui déclarent avoir payé un pot-de-vin dans les douze mois précédents.', ['afro', 'afrofield']),
@@ -38,7 +39,8 @@ COPY = {
     'ar': {
         'contents': 'المحتويات', 'data': 'بيانات الرسم', 'csv': 'البيانات بصيغة CSV',
         'sources': 'المصادر', 'annex': 'الملحق الإحصائي', 'year': 'السنة', 'score': 'القيمة',
-        'pdf': 'تنزيل PDF', 'word': 'تنزيل مستند Word', 'scope': 'عرض تاريخي وبيانات من 2007 إلى 2025',
+        'pdf': 'تنزيل PDF', 'word': 'تنزيل مستند Word', 'scope': 'أرشيف ومشاهدات من 1994 إلى 2025',
+        'legacy': ('أولى درجات المغرب في مؤشر مدركات الفساد', ('السنة', 'الدرجة من 10', 'الرتبة / البلدان', 'المصادر'), 'غير مشمول'),
         'charts': {
             'cpi': ('مؤشر مدركات الفساد من 2012 إلى 2025', 'المقياس من صفر إلى مئة. وتشير الدرجة الأعلى إلى صورة أفضل عن نزاهة القطاع العام. المحور من 30 إلى 50.', ['cpiarchive', 'cpi']),
             'services': ('مدفوعات الرشوة المصرّح بها حسب الخدمة في 2024', 'نسبة من أفادوا بدفع رشوة من بين من تعاملوا مع كل خدمة خلال الاثني عشر شهراً السابقة.', ['afro', 'afrofield']),
@@ -48,7 +50,8 @@ COPY = {
     'en': {
         'contents': 'Contents', 'data': 'Chart data', 'csv': 'Data (CSV)',
         'sources': 'Sources', 'annex': 'Statistical appendix', 'year': 'Year', 'score': 'Value',
-        'pdf': 'Download PDF', 'word': 'Download Word report', 'scope': 'Historical review and data from 2007 to 2025',
+        'pdf': 'Download PDF', 'word': 'Download Word report', 'scope': 'Archives and observations from 1994 to 2025',
+        'legacy': ('Morocco’s first CPI scores', ('Year', 'Score out of 10', 'Rank / countries', 'Sources'), 'No coverage'),
         'charts': {
             'cpi': ('Corruption Perceptions Index, 2012–2025', 'Scale of 0 to 100. A higher score indicates a cleaner perceived public sector. The axis spans 30 to 50.', ['cpiarchive', 'cpi']),
             'services': ('Reported bribe payments by service, 2024', 'Share of respondents who had contact with each service and reported paying a bribe in the preceding 12 months.', ['afro', 'afrofield']),
@@ -71,6 +74,13 @@ def content(lang):
 
 
 def chart_rows(key, lang):
+    if key == 'legacy':
+        _, headers, gap = COPY[lang]['legacy']
+        rows = [('1995–1997', gap, '—', '—')]
+        for year, score, rank, total, count, _, _ in DATA['legacy_cpi']:
+            value = f'{score:.1f}'.replace('.', ',') if lang == 'fr' else f'{score:.1f}'
+            rows.append((year, value, f'{rank}/{total}', str(count)))
+        return headers, rows
     if key == 'services':
         name = {'fr': 'Service', 'ar': 'الخدمة', 'en': 'Service'}[lang]
         index = {'en': 2, 'fr': 3, 'ar': 4}[lang]
@@ -95,8 +105,11 @@ def web_body(value):
 def web_table(key, lang):
     headers, rows = chart_rows(key, lang)
     head = ''.join(f'<th scope="col">{escape(header)}</th>' for header in headers)
-    body = ''.join(f'<tr><th scope="row"><bdi>{escape(str(name))}</bdi></th><td><bdi>{escape(value)}</bdi></td></tr>'
-                   for name, value in rows)
+    body = ''.join(
+        f'<tr><th scope="row"><bdi>{escape(str(label))}</bdi></th>'
+        + ''.join(f'<td><bdi>{escape(value)}</bdi></td>' for value in values) + '</tr>'
+        for label, *values in rows
+    )
     return f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
 
 
@@ -115,7 +128,11 @@ def write_web(lang, title, subtitle, sections):
     for key, (heading, lines) in zip(SECTIONS, sections):
         parts.append(f'<section id="{key}"><h2>{escape(heading)}</h2>')
         for line in lines:
-            if line.startswith('@figure '):
+            if line == '@table legacy':
+                caption, _, _ = copy['legacy']
+                refs = web_refs(row[-1] for row in DATA['legacy_cpi'])
+                parts.append(f'<h3>{escape(caption)}{refs}</h3>{web_table("legacy", lang)}')
+            elif line.startswith('@figure '):
                 figure = line.split()[1]
                 caption, note, refs = copy['charts'][figure]
                 parts.append(f'<figure><h3>{escape(caption)}</h3><img width="1440" height="605" '
@@ -226,6 +243,24 @@ class Footnotes:
         self.part._blob = etree.tostring(self.root, encoding='UTF-8', xml_declaration=True, standalone=True)
 
 
+def word_table(doc, headers, rows, rtl):
+    table = doc.add_table(rows=1, cols=len(headers))
+    table.style = 'Light Shading Accent 1'
+    table.rows[0]._tr.get_or_add_trPr().append(element('tblHeader'))
+    if rtl:
+        table._tbl.tblPr.insert(0, element('bidiVisual'))
+    for cell, header in zip(table.rows[0].cells, headers):
+        cell.text = header
+    for row in rows:
+        for cell, value in zip(table.add_row().cells, row):
+            cell.text = str(value)
+    for row in table.rows:
+        row._tr.get_or_add_trPr().append(element('cantSplit'))
+        for cell in row.cells:
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.space_after = Pt(1)
+
+
 def write_word(lang, title, subtitle, sections):
     doc = Document()
     copy = COPY[lang]
@@ -270,7 +305,12 @@ def write_word(lang, title, subtitle, sections):
     for heading, lines in sections:
         doc.add_heading(heading, 1)
         for line in lines:
-            if line.startswith('@figure '):
+            if line == '@table legacy':
+                heading = doc.add_heading(copy['legacy'][0], 2)
+                notes.add(heading, [row[-1] for row in DATA['legacy_cpi']])
+                headers, rows = chart_rows('legacy', lang)
+                word_table(doc, headers, rows, rtl)
+            elif line.startswith('@figure '):
                 figure = line.split()[1]
                 caption, note, keys = copy['charts'][figure]
                 p = doc.add_heading(caption, 2)
@@ -296,22 +336,7 @@ def write_word(lang, title, subtitle, sections):
         if figure == 'cpi':
             rows = [tuple(first) + tuple(second) for first, second in zip(rows[:7], rows[7:])]
             headers = headers * 2
-        table = doc.add_table(rows=1, cols=len(headers))
-        table.style = 'Light Shading Accent 1'
-        table.rows[0]._tr.get_or_add_trPr().append(element('tblHeader'))
-        if rtl:
-            table._tbl.tblPr.insert(0, element('bidiVisual'))
-        for cell, header in zip(table.rows[0].cells, headers):
-            cell.text = header
-        for row in rows:
-            cells = table.add_row().cells
-            for cell, value in zip(cells, row):
-                cell.text = str(value)
-        for row in table.rows:
-            row._tr.get_or_add_trPr().append(element('cantSplit'))
-            for cell in row.cells:
-                for paragraph in cell.paragraphs:
-                    paragraph.paragraph_format.space_after = Pt(1)
+        word_table(doc, headers, rows, rtl)
     doc.add_heading(copy['sources'], 1).paragraph_format.page_break_before = True
     for label, url in SOURCES.values():
         p = doc.add_paragraph(style='Footnote Text')
@@ -335,6 +360,13 @@ def write_data():
                              'Different denominator for each service', SOURCES['afro'][1]])
         for key, year, value, unit, denominator, source in DATA['context']:
             writer.writerow([key, year, value, unit, denominator, 'Read within the source instrument', SOURCES[source][1]])
+        for year, score, rank, total, count, spread, source in DATA['legacy_cpi']:
+            writer.writerow(['legacy_cpi', year, score, 'points out of 10',
+                             f'{count} constituent sources; rank {rank}/{total}; source standard deviation {spread}',
+                             'Original release. Different source mix and country coverage. Break with 2012 methodology',
+                             SOURCES[source][1]])
+        for key, year, value, unit, denominator, note, source in DATA['early_context']:
+            writer.writerow([key, year, value, unit, denominator, note, SOURCES[source][1] if source else ''])
 
 
 if __name__ == '__main__':
