@@ -32,6 +32,9 @@ COPY = {
         'legacy': ('Premiers scores du Maroc dans l’IPC', ('Année', 'Score sur 10', 'Rang / pays', 'Sources'), 'Non couvert'),
         'period': ('Indicateurs de 2000 à 2012', ('Année', 'Score IPC', 'Paiement GCB¹', 'Saisines pénales²')),
         'period_note': '¹ Paiement déclaré par le ménage, Baromètre mondial de la corruption. Ligne 2009 selon l’édition du Baromètre, terrain en 2008. ² Affaires transmises au ministre de la Justice par le parquet de la Cour des comptes.',
+        'recent': ('Saisines pénales relevées dans les rapports de la Cour des comptes', ('Période', 'Affaires', 'Destinataire ou limite')),
+        'recent_labels': {'gap': 'Total annuel non extrait', 'ministry': 'Ministre de la Justice', 'transition': 'Ministre de la Justice, avant le changement de procédure', 'prosecution': 'Présidence du ministère public', 'window': 'Présidence du ministère public, période chevauchante'},
+        'recent_note': 'Un tiret signale un total annuel manquant dans les données extraites. Les mois sont indiqués au format AAAA-MM.',
         'charts': {
             'cpi': ('Indice de perception de la corruption, 2012–2025', 'Échelle de 0 à 100. Un score plus élevé indique une meilleure perception du secteur public. Axe de 30 à 50.', ['cpiarchive', 'cpi']),
             'services': ('Paiements de pots-de-vin déclarés par service, 2024', 'Part des personnes en contact avec chaque service qui déclarent avoir payé un pot-de-vin dans les douze mois précédents.', ['afro', 'afrofield']),
@@ -45,6 +48,9 @@ COPY = {
         'legacy': ('أولى درجات المغرب في مؤشر مدركات الفساد', ('السنة', 'الدرجة من 10', 'الرتبة / البلدان', 'المصادر'), 'غير مشمول'),
         'period': ('مؤشرات مختارة من 2000 إلى 2012', ('السنة', 'درجة المؤشر', 'دفع الرشوة¹', 'الإحالات الجنائية²')),
         'period_note': '¹ مدفوعات الأسر المصرّح بها في البارومتر العالمي للفساد. يشير صف 2009 إلى سنة الإصدار، والعمل الميداني أُجري في 2008. ² القضايا التي أحالتها النيابة العامة لدى المجلس الأعلى للحسابات على وزير العدل.',
+        'recent': ('الإحالات الجنائية الواردة في تقارير المجلس الأعلى للحسابات', ('الفترة', 'القضايا', 'جهة الإحالة أو قيد المقارنة')),
+        'recent_labels': {'gap': 'المجموع السنوي غير مستخرج', 'ministry': 'وزير العدل', 'transition': 'وزير العدل، قبل تغيير المسطرة', 'prosecution': 'رئاسة النيابة العامة', 'window': 'رئاسة النيابة العامة، فترة متداخلة'},
+        'recent_note': 'تشير الشرطة إلى مجموع سنوي مفقود في البيانات المستخرجة. تُعرض الأشهر بصيغة السنة ثم الشهر.',
         'charts': {
             'cpi': ('مؤشر مدركات الفساد من 2012 إلى 2025', 'المقياس من صفر إلى مئة. وتشير الدرجة الأعلى إلى صورة أفضل عن نزاهة القطاع العام. المحور من 30 إلى 50.', ['cpiarchive', 'cpi']),
             'services': ('مدفوعات الرشوة المصرّح بها حسب الخدمة في 2024', 'نسبة من أفادوا بدفع رشوة من بين من تعاملوا مع كل خدمة خلال الاثني عشر شهراً السابقة.', ['afro', 'afrofield']),
@@ -58,6 +64,9 @@ COPY = {
         'legacy': ('Morocco’s first CPI scores', ('Year', 'Score out of 10', 'Rank / countries', 'Sources'), 'No coverage'),
         'period': ('Selected indicators, 2000–2012', ('Year', 'CPI score', 'GCB bribe payment¹', 'Criminal referrals²')),
         'period_note': '¹ Reported household payments in the Global Corruption Barometer. The 2009 row refers to the edition year, with fieldwork in 2008. ² Cases sent to the Minister of Justice by the prosecutor at the Court of Accounts.',
+        'recent': ('Criminal referrals in the Court of Accounts reports', ('Period', 'Cases', 'Recipient or limit')),
+        'recent_labels': {'gap': 'Annual total not extracted', 'ministry': 'Minister of Justice', 'transition': 'Minister of Justice, before the procedure changed', 'prosecution': 'Presidency of the Public Prosecution', 'window': 'Presidency of the Public Prosecution, overlapping window'},
+        'recent_note': 'A dash marks a missing annual total in the extracted data. Months use YYYY-MM format.',
         'charts': {
             'cpi': ('Corruption Perceptions Index, 2012–2025', 'Scale of 0 to 100. A higher score indicates a cleaner perceived public sector. The axis spans 30 to 50.', ['cpiarchive', 'cpi']),
             'services': ('Reported bribe payments by service, 2024', 'Share of respondents who had contact with each service and reported paying a bribe in the preceding 12 months.', ['afro', 'afrofield']),
@@ -80,6 +89,12 @@ def content(lang):
 
 
 def chart_rows(key, lang):
+    if key == 'recent':
+        _, headers = COPY[lang]['recent']
+        labels = COPY[lang]['recent_labels']
+        rows = [(period, str(count) if count is not None else '—', labels[scope])
+                for period, count, scope, _ in DATA['recent_referrals']]
+        return headers, rows
     if key == 'legacy':
         _, headers, gap = COPY[lang]['legacy']
         rows = [('1995–1997', gap, '—', '—')]
@@ -125,6 +140,8 @@ def web_body(value):
 def historical_table_refs(key):
     if key == 'legacy':
         return [row[-1] for row in DATA['legacy_cpi']]
+    if key == 'recent':
+        return list(dict.fromkeys(source for _, _, _, source in DATA['recent_referrals'] if source))
     return ['periodcpi', 'cpirst', 'earlygcbfigure',
             *[source for _, _, source in DATA['period_referrals'] if source]]
 
@@ -361,7 +378,7 @@ def write_word(lang, title, subtitle, sections):
                     if piece:
                         p.add_run(piece).bold = index % 2 == 1
                 notes.add(p, SOURCE_RE.findall(line))
-    doc.add_heading(copy['annex'], 1).paragraph_format.page_break_before = True
+    doc.add_heading(copy['annex'], 1)
     for figure, (caption, _, keys) in copy['charts'].items():
         heading = doc.add_heading(caption, 2)
         notes.add(heading, keys)
@@ -373,6 +390,7 @@ def write_word(lang, title, subtitle, sections):
     doc.add_heading(copy['sources'], 1).paragraph_format.page_break_before = True
     for label, url in SOURCES.values():
         p = doc.add_paragraph(style='Footnote Text')
+        p.paragraph_format.space_after = Pt(2)
         hyperlink(p._p, doc.part, label, url)
     notes.finish()
     doc.save(ASSETS / f'report-{lang}.docx')
@@ -412,6 +430,13 @@ def write_data():
                              'Cases sent to Minister of Justice by the prosecutor at the Court of Accounts',
                              note, SOURCES[source][1] if source else ''])
         for key, year, value, unit, denominator, note, source in DATA['period_context']:
+            writer.writerow([key, year, value, unit, denominator, note, SOURCES[source][1] if source else ''])
+        for period, count, scope, source in DATA['recent_referrals']:
+            note = COPY['en']['recent_labels'][scope]
+            writer.writerow(['court_criminal_referrals', period, count, 'cases',
+                             'Cases referred by the prosecutor at the Court of Accounts',
+                             note, SOURCES[source][1] if source else ''])
+        for key, year, value, unit, denominator, note, source in DATA['recent_context']:
             writer.writerow([key, year, value, unit, denominator, note, SOURCES[source][1] if source else ''])
 
 
