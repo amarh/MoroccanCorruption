@@ -31,7 +31,7 @@ COPY = {
     'fr': {
         'contents': 'Sommaire', 'data': 'Données du graphique', 'csv': 'Données (CSV)',
         'sources': 'Sources', 'annex': 'Annexe statistique', 'year': 'Année', 'score': 'Valeur',
-        'pdf': 'Télécharger le PDF', 'word': 'Télécharger le document Word', 'scope': 'Archives et observations de 1994 à 2025',
+        'pdf': 'Télécharger le PDF', 'word': 'Télécharger le document Word', 'scope': 'Première édition. Synthèse historique et indicateurs jusqu’en 2025.',
         'legacy': ('Premiers scores du Maroc dans l’IPC', ('Année', 'Score sur 10', 'Rang / pays', 'Sources'), 'Non couvert'),
         'period': ('Indicateurs de 2000 à 2012', ('Année', 'Score IPC', 'Paiement GCB¹', 'Saisines pénales²')),
         'period_note': '¹ Paiement déclaré par le ménage, Baromètre mondial de la corruption. Ligne 2009 selon l’édition du Baromètre, terrain en 2008. ² Affaires transmises au ministre de la Justice par le parquet de la Cour des comptes.',
@@ -51,7 +51,7 @@ COPY = {
     'ar': {
         'contents': 'المحتويات', 'data': 'بيانات الرسم', 'csv': 'البيانات بصيغة CSV',
         'sources': 'المصادر', 'annex': 'الملحق الإحصائي', 'year': 'السنة', 'score': 'القيمة',
-        'pdf': 'تنزيل PDF', 'word': 'تنزيل مستند Word', 'scope': 'أرشيف ومشاهدات من 1994 إلى 2025',
+        'pdf': 'تنزيل PDF', 'word': 'تنزيل مستند Word', 'scope': 'الطبعة الأولى. دراسة تاريخية ومؤشرات حتى عام 2025.',
         'legacy': ('أولى درجات المغرب في مؤشر مدركات الفساد', ('السنة', 'الدرجة من 10', 'الرتبة / البلدان', 'المصادر'), 'غير مشمول'),
         'period': ('مؤشرات مختارة من 2000 إلى 2012', ('السنة', 'درجة المؤشر', 'دفع الرشوة¹', 'الإحالات الجنائية²')),
         'period_note': '¹ مدفوعات الأسر المصرّح بها في البارومتر العالمي للفساد. يشير صف 2009 إلى سنة الإصدار، والعمل الميداني أُجري في 2008. ² القضايا التي أحالتها النيابة العامة لدى المجلس الأعلى للحسابات على وزير العدل.',
@@ -71,7 +71,7 @@ COPY = {
     'en': {
         'contents': 'Contents', 'data': 'Chart data', 'csv': 'Data (CSV)',
         'sources': 'Sources', 'annex': 'Statistical appendix', 'year': 'Year', 'score': 'Value',
-        'pdf': 'Download PDF', 'word': 'Download Word report', 'scope': 'Archives and observations from 1994 to 2025',
+        'pdf': 'Download PDF', 'word': 'Download Word report', 'scope': 'First edition. Historical analysis and indicators through 2025.',
         'legacy': ('Morocco’s first CPI scores', ('Year', 'Score out of 10', 'Rank / countries', 'Sources'), 'No coverage'),
         'period': ('Selected indicators, 2000–2012', ('Year', 'CPI score', 'GCB bribe payment¹', 'Criminal referrals²')),
         'period_note': '¹ Reported household payments in the Global Corruption Barometer. The 2009 row refers to the edition year, with fieldwork in 2008. ² Cases sent to the Minister of Justice by the prosecutor at the Court of Accounts.',
