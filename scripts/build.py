@@ -92,6 +92,23 @@ COPY = {
 OVERVIEW_REFS = ['earlypolls', 'legacycpi', 'periodcpi', 'cpimethod', 'cpi', 'earlygcbfigure',
                  'urbanbarometer', 'contactgap', 'gcbfirst', 'gcbtrend', 'gcbdates', 'afrosdg', 'arabnine', 'afro']
 REFORM_REFS = list(dict.fromkeys(key for row in REFORMS for key in row[-1]))
+COMPARISON_FIGURE = {
+    'en': (
+        'Changes in perceptions and reported bribery around 12 reforms',
+        'Bars show the later reading minus the earlier reading. The CPI uses index points. The survey panels use percentage points. Crosses flag missing or excluded observations, and diamonds flag comparability or timing breaks. The table lists the underlying readings and reasons for exclusion.',
+        'The largest CPI change is +6 points around the 2017 commission decree. The only comparable bribery change is −17 percentage points around the 2015 strategy. Seven reforms have CPI comparisons and three have public-opinion comparisons. The table that follows gives the details.',
+    ),
+    'fr': (
+        'Évolution des perceptions et des paiements déclarés autour de 12 réformes',
+        'Les barres indiquent l’observation postérieure moins l’observation antérieure. L’IPC est exprimé en points d’indice et les enquêtes en points de pourcentage. Les croix signalent les observations manquantes ou écartées. Les losanges signalent les ruptures de comparabilité ou les chevauchements de périodes. Le tableau détaille les valeurs et les motifs d’exclusion.',
+        'La plus forte variation de l’IPC est une hausse de 6 points autour du décret de 2017 sur la commission. La seule variation comparable des paiements est une baisse de 17 points de pourcentage autour de la stratégie de 2015. Sept réformes ont une comparaison IPC et trois une comparaison d’opinion publique. Le tableau qui suit donne le détail.',
+    ),
+    'ar': (
+        'تغيّر مدركات الفساد ومدفوعات الرشوة حول 12 محطة إصلاحية',
+        'تبيّن الأشرطة الفرق بين القياس اللاحق والسابق. ويُعرض تغيّر مؤشر المدركات بنقاط المؤشر وتغيّر نسب المسوح بالنقاط المئوية. وتشير علامات التقاطع إلى قياسات مفقودة أو مستبعَدة، وتشير الأشكال المعيّنة إلى انقطاع في قابلية المقارنة أو تداخل زمني. ويفصّل الجدول القيم وأسباب الاستبعاد.',
+        'أكبر تغير في المؤشر هو ارتفاع بست نقاط حول مرسوم اللجنة في 2017. والتغير الوحيد القابل للمقارنة في المدفوعات هو انخفاض بسبع عشرة نقطة مئوية حول استراتيجية 2015. وتتوافر مقارنات للمؤشر حول سبع محطات، ومقارنات للرأي العام حول ثلاث منها. وترد التفاصيل في الجدول التالي.',
+    ),
+}
 
 
 def overview_copy(lang):
@@ -243,6 +260,18 @@ def write_web(lang, title, subtitle, sections):
                     parts.append(f'<p>{escape(note)}</p>')
             elif line.startswith('@figure '):
                 figure = line.split()[1]
+                if figure == 'reform-comparison':
+                    caption, note, alt = COMPARISON_FIGURE[lang]
+                    source = f'{base}assets/{lang}-{figure}.png'
+                    refs = web_refs(historical_table_refs('reform_comparison'))
+                    parts.append(
+                        f'<figure id="reform-change-chart"><h3>{escape(caption)}</h3>'
+                        f'<a href="{source}"><img width="1560" height="1200" src="{source}" '
+                        f'alt="{escape(alt)}" loading="lazy"></a>'
+                        f'<figcaption>{escape(note)}{refs}</figcaption>'
+                        f'<p><a href="#reform-comparison">{escape(copy["data"])}</a></p></figure>'
+                    )
+                    continue
                 if figure == 'overview':
                     caption, note, alt = overview_copy(lang)
                     parts.append(
@@ -452,6 +481,9 @@ def write_word(lang, title, subtitle, sections):
                 if figure == 'overview':
                     caption, note, alt = overview_copy(lang)
                     keys = OVERVIEW_REFS
+                elif figure == 'reform-comparison':
+                    caption, note, alt = COMPARISON_FIGURE[lang]
+                    keys = historical_table_refs('reform_comparison')
                 else:
                     caption, note, keys = copy['charts'][figure]
                     alt = caption

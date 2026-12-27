@@ -250,15 +250,196 @@ function renderOverview({ data, lang, labels, reforms }) {
   return canvas.toDataURL('image/png').split(',')[1];
 }
 
+const comparisonLabels = {
+  en: {
+    title: 'Changes around Morocco’s anti-corruption reforms',
+    calculation: 'Later observation minus earlier observation',
+    units: ['CPI points · higher means cleaner', 'Arab Barometer · percentage points', 'Percentage points · service users'],
+    missing: 'Missing or excluded observation',
+    break: 'Comparability or timing break',
+    note: 'Each panel has its own scale. Survey windows overlap and cannot isolate individual reform effects.',
+  },
+  fr: {
+    title: 'Évolutions autour des réformes anticorruption au Maroc',
+    calculation: 'Observation postérieure moins observation antérieure',
+    units: ['Points d’IPC · hausse favorable', 'Baromètre arabe · points de pourcentage', 'Points de pourcentage · usagers'],
+    missing: 'Observation manquante ou exclue',
+    break: 'Rupture de comparabilité ou de période',
+    note: 'Chaque panneau a sa propre échelle. Les périodes se chevauchent et ne permettent pas d’isoler les effets des réformes.',
+  },
+  ar: {
+    title: 'التغيرات حول محطات مكافحة الفساد في المغرب',
+    calculation: 'القياس اللاحق مطروحاً منه القياس السابق',
+    units: ['نقاط المؤشر · ارتفاع الدرجة يعني تحسّن المدركات', 'الباروميتر العربي · نقاط مئوية', 'نقاط مئوية · مستخدمو الخدمات المشمولة'],
+    missing: 'قياس مفقود أو مستبعَد',
+    break: 'انقطاع في قابلية المقارنة أو تداخل زمني',
+    note: 'لكل لوحة مقياسها. تتداخل فترات المقارنة ولا يمكن عزل أثر كل إصلاح.',
+  },
+};
+
+function renderComparison({ lang, labels, copy, rows }) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1560;
+  canvas.height = 1200;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(1.5, 1.5);
+  const rtl = lang === 'ar';
+  const ink = '#203336', gray = '#4c5f60', accent = '#844e31', rule = '#d7e1df';
+  const panels = [
+    { max: 6, color: '#176355' },
+    { max: 3, color: '#365184' },
+    { max: 20, color: '#9e4935' },
+  ];
+  const left = 26, right = 1014, width = 256, top = 174, rowHeight = 45;
+  const align = rtl ? 'right' : 'left';
+  const language = rtl ? 'rtl' : 'ltr';
+  const signed = value => value > 0 ? `+${value}` : String(value).replace('-', '−');
+  const drawText = (value, x, y, opts = {}) => {
+    const { size = 16, weight = 400, position = 'center', color = ink, direction = 'ltr' } = opts;
+    ctx.fillStyle = color;
+    ctx.direction = direction;
+    ctx.textAlign = position;
+    ctx.font = `${weight} ${size}px Arial`;
+    ctx.fillText(value, x, y);
+  };
+  const wrapped = (value, x, y, available, opts = {}) => {
+    const { size = 15, weight = 400 } = opts;
+    ctx.font = `${weight} ${size}px Arial`;
+    ctx.direction = language;
+    const lines = [''];
+    for (const word of value.split(' ')) {
+      const next = [lines.at(-1), word].filter(Boolean).join(' ');
+      if (ctx.measureText(next).width > available && lines.at(-1)) lines.push(word);
+      else lines[lines.length-1] = next;
+    }
+    const start = y - (lines.length-1)*size/2;
+    lines.forEach((line, i) => drawText(line, x, start+i*size, {
+      position: align, direction: language, ...opts,
+    }));
+  };
+  const line = (x1, y1, x2, y2, color, weight = 1) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.stroke();
+  };
+  const symbol = (broken, x, y) => {
+    if (broken) {
+      const radius = 5;
+      ctx.beginPath();
+      ctx.moveTo(x, y-radius);
+      ctx.lineTo(x+radius, y);
+      ctx.lineTo(x, y+radius);
+      ctx.lineTo(x-radius, y);
+      ctx.closePath();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+    } else {
+      line(x-4, y-4, x+4, y+4, gray, 1.7);
+      line(x-4, y+4, x+4, y-4, gray, 1.7);
+    }
+  };
+  const edge = rtl ? right : left;
+  const sign = rtl ? -1 : 1;
+  const column = index => rtl ? left+(2-index)*width : left+220+index*width;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, 1040, 800);
+  drawText(labels.title, edge, 45, { size: 28, weight: 700, position: align, direction: language });
+  drawText(labels.calculation, edge, 72, { size: 17, color: gray, position: align, direction: language });
+  drawText(copy.headers[0], edge+sign*5, 108, { size: 18, weight: 700, position: align, direction: language });
+  for (const [index, { max, color }] of panels.entries()) {
+    const x = column(index);
+    ctx.fillStyle = '#eff4f2';
+    ctx.fillRect(x+2, 88, width-4, 48);
+    drawText(copy.headers[index+1], x+width/2, 109, { size: 19, weight: 700, color, direction: language });
+    drawText(labels.units[index], x+width/2, 129, { size: 13.5, color: gray, direction: language });
+    const scale = value => x+width/2 + value*(width/2-27)/max;
+    for (const tick of [-max, 0, max]) {
+      drawText(signed(tick), scale(tick), 156, { size: 14, color: gray });
+    }
+    line(scale(-max), 164, scale(max), 164, rule);
+    for (const tick of [-max, 0, max]) line(scale(tick), 160, scale(tick), 168, gray);
+  }
+  for (const [index, { year, name, cells }] of rows.entries()) {
+    const y = top+index*rowHeight;
+    ctx.fillStyle = index % 2 === 0 ? '#f4f7f6' : '#fff';
+    ctx.fillRect(left, y, right-left, rowHeight);
+    line(left, y, right, y, rule);
+    drawText(year, edge+sign*5, y+27, { size: 16, weight: 700, position: align });
+    wrapped(name, edge+sign*51, y+27, 161, { size: 14.5, weight: 600 });
+    for (const [panel, cell] of cells.entries()) {
+      const x = column(panel);
+      const { max, color } = panels[panel];
+      const scale = value => x+width/2 + value*(width/2-27)/max;
+      if (cell.flag) {
+        const gapEdge = rtl ? x+width-19 : x+19;
+        symbol(cell.broken, gapEdge, y+22);
+        wrapped(copy.flags[cell.flag], gapEdge+sign*14, y+27, width-46, {
+          size: 14.5, color: cell.broken ? accent : gray,
+        });
+        continue;
+      }
+      const end = scale(cell.delta);
+      line(scale(-max), y+22, scale(max), y+22, rule);
+      line(scale(0), y+16, scale(0), y+28, gray, 1.3);
+      line(scale(0), y+22, end, y+22, color, 7);
+      ctx.beginPath();
+      ctx.arc(end, y+22, 4.8, 0, Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      drawText(signed(cell.delta), end, y+14, { size: 16, weight: 700, color });
+      drawText(`${cell.before} → ${cell.after}`, x+width/2, y+39, { size: 13.5, color: gray });
+    }
+  }
+  line(left, top+rows.length*rowHeight, right, top+rows.length*rowHeight, rule);
+  for (const index of [0, 1, 2]) {
+    const x = rtl ? column(index)+width : column(index);
+    line(x, top, x, top+rows.length*rowHeight, rule);
+  }
+  const legend = (broken, label, x) => {
+    symbol(broken, x, 743);
+    drawText(label, x+sign*13, 749, { position: align, direction: language, color: gray });
+  };
+  legend(false, labels.missing, edge+sign*6);
+  legend(true, labels.break, edge+sign*342);
+  drawText(labels.note, edge, 776, { size: 15.5, color: gray, position: align, direction: language });
+  return canvas.toDataURL('image/png').split(',')[1];
+}
+
 async function main() {
   const data = JSON.parse(await fs.readFile(path.join(root, 'report', 'evidence.json'), 'utf8'));
   const reforms = JSON.parse(await fs.readFile(path.join(root, 'report', 'reforms.json'), 'utf8'));
+  const windows = JSON.parse(await fs.readFile(path.join(root, 'report', 'reform-comparisons.json'), 'utf8'));
+  const comparisonCopy = JSON.parse(await fs.readFile(path.join(root, 'report', 'reform-comparison-copy.json'), 'utf8'));
+  const observations = (rows, metric) => new Map(rows.filter(row => row[0] === metric).map(row => [row[1], row[2]]));
+  const series = [
+    new Map(data.cpi),
+    observations([...data.context, ...data.recent_context], 'arabbarometer_prevalence'),
+    observations(data.recent_context, 'gcb_service_bribery'),
+  ];
+  const breaks = new Set(['early_polls', 'legacy_index', 'cpi_break', 'service_basket', 'recall_overlap']);
   await fs.mkdir(target, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     const page = await browser.newPage();
     for (const [index, lang] of ['en', 'fr', 'ar'].entries()) {
       const localizedReforms = reforms.map(row => [row[0], row[index+1]]);
+      const comparisonRows = localizedReforms.map(([year, name]) => ({
+        year, name, cells: windows[year].map((window, panel) => {
+          if (typeof window === 'string') return { flag: window, broken: breaks.has(window) };
+          const [before, after] = window;
+          const delta = series[panel].get(after) - series[panel].get(before);
+          if (!Number.isFinite(delta)) throw new Error(`Missing reform comparison data for ${year}`);
+          return { before, after, delta };
+        }),
+      }));
+      const comparison = await page.evaluate(renderComparison, {
+        lang, labels: comparisonLabels[lang], copy: comparisonCopy[lang], rows: comparisonRows,
+      });
+      await fs.writeFile(path.join(target, `${lang}-reform-comparison.png`), Buffer.from(comparison, 'base64'));
       const overview = await page.evaluate(renderOverview, {
         data, lang, labels: overviewLabels[lang], reforms: localizedReforms,
       });

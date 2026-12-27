@@ -38,6 +38,8 @@ Arabic, French and English editions draw from the same numerical files. All benc
 
 **How the reforms were compared.** The table covers all 12 dates marked on the figure. For the CPI, it uses the closest strictly earlier and later annual scores in the comparable series beginning in 2012. For surveys, it uses the closest comparable waves on either side, including same-year interviews when their timing is documented. For reported payments, the full 12-month recall period must fall on the indicated side. The arrows run from before to after. Parentheses give changes in CPI points or percentage points (pp). Higher CPI scores indicate cleaner perceived government. Higher percentages indicate more perceived corruption or more reported bribery. A dash gives the reason no change was calculated. [@cpimethod] [@gcbtrend]
 
+@figure reform-comparison
+
 @table reform_comparison
 
 **Which comparisons are informative.** The largest CPI increase across these windows was from 37 in 2016 to 43 in 2018 around the 2017 creation of the commission. Only the window around the December 2015 strategy adoption provides a comparable reported-payment pair. The Global Corruption Barometer’s rate among users of covered services fell from 48% in November 2015 to 31% in May 2018, while the CPI fell by two points between 2014 and 2016. Those endpoints cover different periods. The May 2018 survey’s recall window includes the October 2017 commission decree and the February 2018 promulgation of the access-to-information law, so it cannot serve as a fully post-reform payment observation for either. [@outlook] [@gcbfifteendates] [@gcbdates] [@commissiondate] [@infodate]
