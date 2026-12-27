@@ -17,6 +17,7 @@ from lxml import etree
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 ASSETS = DOCS / 'assets'
+AUTHOR = 'Amar Hammouche'
 SOURCES = json.loads((ROOT / 'report/sources.json').read_text(encoding='utf-8'))
 DATA = json.loads((ROOT / 'report/evidence.json').read_text(encoding='utf-8'))
 REFORMS = json.loads((ROOT / 'report/reforms.json').read_text(encoding='utf-8'))
@@ -300,13 +301,15 @@ def write_web(lang, title, subtitle, sections):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(subtitle)}">
+<meta name="author" content="{escape(AUTHOR)}">
 <title>{escape(title)} | MoroccanCorruption</title>
 <link rel="stylesheet" href="{base}style.css">
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="{base or './'}" class="brand"><bdi>MoroccanCorruption</bdi></a>
 <nav class="languages" aria-label="{copy['contents']}">{language_links}</nav></div></header>
-<div class="cover"><div class="wrap"><h1>{escape(title)}</h1><p>{escape(subtitle)}</p>
+<div class="cover"><div class="wrap"><h1>{escape(title)}</h1>
+<p class="byline"><bdi>{escape(AUTHOR)}</bdi></p><p>{escape(subtitle)}</p>
 <div class="downloads"><a href="{base}assets/report-{lang}.pdf">{copy['pdf']}</a>
 <a href="{base}assets/report-{lang}.docx" download>{copy['word']}</a>
 <a href="{base}data/observations.csv" download>{copy['csv']}</a></div></div></div>
@@ -430,7 +433,7 @@ def write_word(lang, title, subtitle, sections):
     section.top_margin = section.bottom_margin = Cm(2.15)
     section.left_margin = section.right_margin = Cm(2.25)
     doc.core_properties.title = title
-    doc.core_properties.author = 'MoroccanCorruption'
+    doc.core_properties.author = AUTHOR
     doc.core_properties.language = lang
     for name, size in [('Normal', 12), ('Title', 27), ('Subtitle', 14), ('Heading 1', 18),
                        ('Heading 2', 13), ('Caption', 10), ('Footnote Text', 9)]:
@@ -459,6 +462,9 @@ def write_word(lang, title, subtitle, sections):
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     footer._p.append(element('fldSimple', instr='PAGE'))
     doc.add_paragraph(title, 'Title')
+    byline = doc.add_paragraph()
+    byline.paragraph_format.keep_with_next = True
+    byline.add_run(AUTHOR).bold = True
     doc.add_paragraph(subtitle, 'Subtitle')
     doc.add_paragraph(copy['scope'])
     notes = Footnotes(doc, rtl)

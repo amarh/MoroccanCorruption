@@ -24,6 +24,7 @@ h1, h2 { font-family: Georgia, serif; }
 [dir=rtl] :is(h1,h2) { font-family: Tahoma, Arial, sans-serif; line-height: 1.4; }
 h1 { margin: 0 0 .7rem; font-size: clamp(2.1rem, 6vw, 4.6rem); letter-spacing: -.025em; }
 .cover p { margin: 0 0 1.55rem; font-size: clamp(1rem, 2vw, 1.35rem); color: #294842; }
+.cover .byline { margin-block-end: .5rem; font-weight: 650; }
 .downloads a { border: 1px solid #7ca295; background: #f7faf7; border-radius: .22rem; padding: .35rem .75rem; text-decoration: none; font-weight: 650; font-size: .92rem; }
 .downloads a:first-child { background: var(--green); color: #fff; border-color: var(--green); }
 .report { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start; padding-block: 2.4rem 4.5rem; }

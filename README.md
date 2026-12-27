@@ -2,7 +2,7 @@
 
 Research report on corruption in Morocco, covering archival evidence from the late pre-Protectorate and colonial periods, post-independence institutions, early surveys, households’ experiences of public services, and the political economy of public contracts, business entry, land, water and oversight. The report includes an executive summary, introduction, historical and thematic analysis, recommendations and a conclusion. The quantitative coverage extends through the 2025 Corruption Perceptions Index, with selected evidence published in 2026.
 
-The [first edition](https://github.com/amarh/MoroccanCorruption/releases/tag/v1.0.0) includes the French, Arabic and English reports and the observations used in the study.
+**Author:** Amar Hammouche. The [first edition](https://github.com/amarh/MoroccanCorruption/releases/latest) includes the French, Arabic and English reports and the observations used in the study. [Share the report](https://is.gd/Bp4gE9).
 
 | Edition | Web | Word | PDF |
 | --- | --- | --- | --- |
