@@ -21,6 +21,7 @@ const overviewLabels = {
     services: '2024 Afrobarometer · individual services',
     missing: 'Excluded or unavailable: 2008, 2010, 2025',
     empty: 'Blank years have no plotted observation.',
+    reforms: 'Anti-corruption and public integrity milestones',
   },
   fr: {
     place: 'Maroc   /   1994–2025',
@@ -37,6 +38,7 @@ const overviewLabels = {
     services: 'Afrobarometer 2024 · par service',
     missing: 'Exclus ou indisponibles en 2008, 2010 et 2025',
     empty: 'Les années sans point restent sans observation.',
+    reforms: 'Jalons de la lutte contre la corruption et de l’intégrité publique',
   },
   ar: {
     place: 'المغرب   /   \u20661994–2025\u2069',
@@ -53,13 +55,14 @@ const overviewLabels = {
     services: 'أفروباروميتر 2024 · حسب الخدمة',
     missing: 'بيانات مستبعدة أو غير متاحة في 2008 و2010 و2025',
     empty: 'السنوات الخالية من النقاط بلا مشاهدة معروضة.',
+    reforms: 'محطات في مكافحة الفساد وتعزيز النزاهة العامة',
   },
 };
 
-function renderOverview({ data, lang, labels }) {
+function renderOverview({ data, lang, labels, reforms }) {
   const canvas = document.createElement('canvas');
   canvas.width = 1500;
-  canvas.height = 1260;
+  canvas.height = 1590;
   const ctx = canvas.getContext('2d');
   ctx.scale(1.5, 1.5);
   const rtl = lang === 'ar';
@@ -143,8 +146,35 @@ function renderOverview({ data, lang, labels }) {
     if (label) text(label, cx+offset, cy-11, { size: 17, weight: 700, color });
   };
   ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, 1000, 840);
+  ctx.fillRect(0, 0, 1000, 1060);
   local(labels.place, rtl ? right : left, 32, { size: 20, color: muted, align: rtl ? 'right' : 'left', weight: 700 });
+  const reformColor = '#394779';
+  ctx.fillStyle = '#f1f3fa';
+  ctx.fillRect(left-14, 47, right-left+28, 204);
+  heading(labels.reforms, 75);
+  stroke([[left, 109], [right, 109]], '#a5aec9', 2);
+  for (const [index, [year, label]] of reforms.entries()) {
+    const number = index+1;
+    marker('dot', x(year), 109, reformColor, 11.5);
+    text(number, x(year), 114, { size: 13, weight: 700, color: '#fff' });
+    const col = index % 3;
+    const rowY = 139+31*Math.floor(index/3);
+    const edge = rtl ? right-col*290 : left+col*290;
+    const sign = rtl ? -1 : 1;
+    marker('dot', edge+sign*9, rowY-5, reformColor, 9);
+    text(number, edge+sign*9, rowY-1, { size: 11, weight: 700, color: '#fff' });
+    const align = rtl ? 'right' : 'left';
+    text(year, edge+sign*24, rowY, { size: 15, weight: 700, align, color: reformColor });
+    const lines = [''];
+    ctx.font = '400 15px Arial';
+    for (const word of label.split(' ')) {
+      const line = [lines.at(-1), word].filter(Boolean).join(' ');
+      if (ctx.measureText(line).width > 215 && lines.at(-1)) lines.push(word);
+      else lines[lines.length-1] = line;
+    }
+    lines.forEach((line, row) => local(line, edge+sign*66, rowY+14*row, { size: 15, align }));
+  }
+  ctx.translate(0, 220);
   heading(labels.cpi, 66);
   local(labels.legacy, (left+split)/2, 96, { size: 19, weight: 700, color: legacy });
   local(labels.modern, (right+split)/2, 96, { size: 19, weight: 700, color: modern });
@@ -222,12 +252,16 @@ function renderOverview({ data, lang, labels }) {
 
 async function main() {
   const data = JSON.parse(await fs.readFile(path.join(root, 'report', 'evidence.json'), 'utf8'));
+  const reforms = JSON.parse(await fs.readFile(path.join(root, 'report', 'reforms.json'), 'utf8'));
   await fs.mkdir(target, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     const page = await browser.newPage();
-    for (const lang of ['en', 'fr', 'ar']) {
-      const overview = await page.evaluate(renderOverview, { data, lang, labels: overviewLabels[lang] });
+    for (const [index, lang] of ['en', 'fr', 'ar'].entries()) {
+      const localizedReforms = reforms.map(row => [row[0], row[index+1]]);
+      const overview = await page.evaluate(renderOverview, {
+        data, lang, labels: overviewLabels[lang], reforms: localizedReforms,
+      });
       await fs.writeFile(path.join(target, `${lang}-overview.png`), Buffer.from(overview, 'base64'));
       for (const chart of ['cpi', 'services', 'firms']) {
         const image = await page.evaluate(({ data, lang, chart }) => {

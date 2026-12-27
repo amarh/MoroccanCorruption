@@ -19,6 +19,7 @@ DOCS = ROOT / 'docs'
 ASSETS = DOCS / 'assets'
 SOURCES = json.loads((ROOT / 'report/sources.json').read_text(encoding='utf-8'))
 DATA = json.loads((ROOT / 'report/evidence.json').read_text(encoding='utf-8'))
+REFORMS = json.loads((ROOT / 'report/reforms.json').read_text(encoding='utf-8'))
 NUMBERS = {key: number for number, key in enumerate(SOURCES, 1)}
 ROUTES = {'fr': '', 'ar': 'ar/', 'en': 'en/'}
 LANG_NAMES = {'fr': 'Français', 'ar': 'العربية', 'en': 'English'}
@@ -38,6 +39,7 @@ COPY = {
         'overview': ('Perceptions de la corruption et paiements de pots-de-vin déclarés au Maroc, 1994–2025',
                      'Les sondages de presse de 1994 et 1998 ne donnent qu’un seuil supérieur à 90 %. Les réponses sur les dons en 1998 n’ont pas de période de référence vérifiée. Le bilan de 2019 du BMC utilise les entretiens de mai 2018 au Maroc. Les trois points de 2024 concernent la police (39 %), les soins publics (37 %) et les documents administratifs (28 %), chacun parmi ses usagers. Les exclusions de 2008 et 2010 et l’absence de mesure comparable en 2025 sont signalées. Pour l’IPC, une note plus élevée correspond à une meilleure perception.',
                      'Trois panneaux sur un axe chronologique commun. La rupture de l’IPC en 2012 sépare les échelles sur 10 et sur 100. Les points d’opinion et de paiement sont présentés selon leur enquête. Les croix signalent les observations manquantes.'),
+        'reform_note': 'La frise numérotée indique les principaux jalons institutionnels, juridiques et stratégiques. En 2007, le Maroc a ratifié la convention des Nations unies, créé l’Instance centrale de prévention de la corruption (ICPC) et adopté un décret sur les marchés publics. Les dates situent ces mesures dans le temps et ne permettent pas d’en déduire leurs effets.',
         'charts': {
             'cpi': ('Indice de perception de la corruption, 2012–2025', 'Échelle de 0 à 100. Un score plus élevé indique une meilleure perception du secteur public. Axe de 30 à 50.', ['cpiarchive', 'cpi']),
             'services': ('Paiements de pots-de-vin déclarés par service, 2024', 'Part des personnes en contact avec chaque service qui déclarent avoir payé un pot-de-vin dans les douze mois précédents.', ['afro', 'afrofield']),
@@ -57,6 +59,7 @@ COPY = {
         'overview': ('مدركات الفساد ومدفوعات الرشوة المصرّح بها في المغرب من 1994 إلى 2025',
                      'تحدد استطلاعات الصحافة في 1994 و1998 عتبة تتجاوز 90% دون نسبة دقيقة. ولم تُتحقق الفترة المرجعية لإجابات 1998 بشأن تقديم شيء للحصول على حق أو امتياز. ويستند إصدار 2019 من باروميتر الفساد إلى مقابلات مايو 2018 في المغرب. وتمثل نقاط 2024 مستخدمي كل خدمة على حدة: الشرطة (39%)، والرعاية الصحية العمومية (37%)، والوثائق الإدارية (28%). ويشير الرسم إلى الاستبعاد في 2008 و2010 وغياب قياس قابل للمقارنة في 2025. وتشير الدرجة الأعلى في مؤشر المدركات إلى تصور أفضل للنزاهة.',
                      'ثلاث لوحات على محور زمني مشترك. يفصل تغيير منهج المؤشر عام 2012 بين مقياسين من 10 ومن 100. وتُعرض نتائج الآراء والمدفوعات بحسب المسح. وتشير علامات التقاطع إلى مشاهدات مفقودة.'),
+        'reform_note': 'يعرض الشريط المرقّم أبرز المحطات المؤسسية والقانونية والاستراتيجية. وفي 2007 صادق المغرب على اتفاقية الأمم المتحدة لمكافحة الفساد، وأحدث الهيئة المركزية للوقاية من الرشوة، واعتمد مرسوماً للصفقات العمومية. ويبيّن ترتيب المحطات توقيتها ولا يكفي لتحديد آثارها.',
         'charts': {
             'cpi': ('مؤشر مدركات الفساد من 2012 إلى 2025', 'المقياس من صفر إلى مئة. وتشير الدرجة الأعلى إلى صورة أفضل عن نزاهة القطاع العام. المحور من 30 إلى 50.', ['cpiarchive', 'cpi']),
             'services': ('مدفوعات الرشوة المصرّح بها حسب الخدمة في 2024', 'نسبة من أفادوا بدفع رشوة من بين من تعاملوا مع كل خدمة خلال الاثني عشر شهراً السابقة.', ['afro', 'afrofield']),
@@ -76,6 +79,7 @@ COPY = {
         'overview': ('Corruption perceptions and reported bribe payments in Morocco, 1994–2025',
                      'The 1994 and 1998 press polls give only a lower bound of 90%. The 1998 questions about giving for a right or favour have no verified recall period. Morocco’s result in the 2019 GCB used May 2018 interviews. The three 2024 points are police (39%), public health care (37%) and government documents (28%), each among users of that service. The crosses flag excluded results in 2008 and 2010 and the absence of a comparable 2025 payment observation. A higher CPI score indicates a cleaner perceived public sector.',
                      'Three panels share a timeline. The 2012 CPI break separates the original 0–10 and redesigned 0–100 scales. Public views and reported payments are shown by survey. Crosses mark missing observations.'),
+        'reform_note': 'The numbered timeline marks major institutional, legal and policy milestones. In 2007, Morocco ratified the UN Convention against Corruption, created the Central Authority for Corruption Prevention (ICPC) and adopted a procurement decree. The dates show when these changes occurred. Their effects cannot be inferred from the figure.',
         'charts': {
             'cpi': ('Corruption Perceptions Index, 2012–2025', 'Scale of 0 to 100. A higher score indicates a cleaner perceived public sector. The axis spans 30 to 50.', ['cpiarchive', 'cpi']),
             'services': ('Reported bribe payments by service, 2024', 'Share of respondents who had contact with each service and reported paying a bribe in the preceding 12 months.', ['afro', 'afrofield']),
@@ -85,6 +89,14 @@ COPY = {
 }
 OVERVIEW_REFS = ['earlypolls', 'legacycpi', 'periodcpi', 'cpimethod', 'cpi', 'earlygcbfigure',
                  'urbanbarometer', 'contactgap', 'gcbfirst', 'gcbtrend', 'gcbdates', 'afrosdg', 'arabnine', 'afro']
+REFORM_REFS = list(dict.fromkeys(key for row in REFORMS for key in row[-1]))
+
+
+def overview_copy(lang):
+    caption, note, alt = COPY[lang]['overview']
+    label_index = ('en', 'fr', 'ar').index(lang) + 1
+    milestones = ' '.join(f'{row[0]}, {row[label_index]}.' for row in REFORMS)
+    return caption, note, f'{alt} {milestones}'
 
 
 def content(lang):
@@ -193,13 +205,14 @@ def write_web(lang, title, subtitle, sections):
             elif line.startswith('@figure '):
                 figure = line.split()[1]
                 if figure == 'overview':
-                    caption, note, alt = copy['overview']
+                    caption, note, alt = overview_copy(lang)
                     parts.append(
                         f'<figure id="perceptions-and-bribery"><h3>{escape(caption)}</h3>'
                         f'<a href="{base}assets/{lang}-overview.png">'
-                        f'<img width="1500" height="1260" src="{base}assets/{lang}-overview.png" '
+                        f'<img width="1500" height="1590" src="{base}assets/{lang}-overview.png" '
                         f'alt="{escape(alt)}" loading="lazy"></a>'
-                        f'<figcaption>{escape(note)}{web_refs(OVERVIEW_REFS)}</figcaption>'
+                        f'<figcaption><p>{escape(note)}{web_refs(OVERVIEW_REFS)}</p>'
+                        f'<p>{escape(copy["reform_note"])}{web_refs(REFORM_REFS)}</p></figcaption>'
                         f'<p><a href="{base}data/observations.csv" download>{copy["csv"]}</a></p></figure>'
                     )
                     continue
@@ -385,7 +398,7 @@ def write_word(lang, title, subtitle, sections):
             elif line.startswith('@figure '):
                 figure = line.split()[1]
                 if figure == 'overview':
-                    caption, note, alt = copy['overview']
+                    caption, note, alt = overview_copy(lang)
                     keys = OVERVIEW_REFS
                 else:
                     caption, note, keys = copy['charts'][figure]
@@ -398,6 +411,8 @@ def write_word(lang, title, subtitle, sections):
                 picture = chart.add_run().add_picture(str(ASSETS / f'{lang}-{figure}.png'), width=Cm(15.9))
                 picture._inline.docPr.set('descr', alt)
                 notes.add(doc.add_paragraph(note, 'Caption'), keys)
+                if figure == 'overview':
+                    notes.add(doc.add_paragraph(copy['reform_note']), REFORM_REFS)
             else:
                 p = doc.add_paragraph()
                 plain = SOURCE_RE.sub('', line)
