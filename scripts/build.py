@@ -35,6 +35,9 @@ COPY = {
         'recent': ('Saisines pénales relevées dans les rapports de la Cour des comptes', ('Période', 'Affaires', 'Destinataire ou limite')),
         'recent_labels': {'gap': 'Total annuel non extrait', 'ministry': 'Ministre de la Justice', 'transition': 'Ministre de la Justice, avant le changement de procédure', 'prosecution': 'Présidence du ministère public', 'window': 'Présidence du ministère public, période chevauchante'},
         'recent_note': 'Un tiret signale un total annuel manquant dans les données extraites. Les mois sont indiqués au format AAAA-MM.',
+        'overview': ('Perceptions de la corruption et paiements de pots-de-vin déclarés au Maroc, 1994–2025',
+                     'Les sondages de presse de 1994 et 1998 ne donnent qu’un seuil supérieur à 90 %. Les réponses sur les dons en 1998 n’ont pas de période de référence vérifiée. Le bilan de 2019 du BMC utilise les entretiens de mai 2018 au Maroc. Les trois points de 2024 concernent la police (39 %), les soins publics (37 %) et les documents administratifs (28 %), chacun parmi ses usagers. Les exclusions de 2008 et 2010 et l’absence de mesure comparable en 2025 sont signalées. Pour l’IPC, une note plus élevée correspond à une meilleure perception.',
+                     'Trois panneaux sur un axe chronologique commun. La rupture de l’IPC en 2012 sépare les échelles sur 10 et sur 100. Les points d’opinion et de paiement sont présentés selon leur enquête. Les croix signalent les observations manquantes.'),
         'charts': {
             'cpi': ('Indice de perception de la corruption, 2012–2025', 'Échelle de 0 à 100. Un score plus élevé indique une meilleure perception du secteur public. Axe de 30 à 50.', ['cpiarchive', 'cpi']),
             'services': ('Paiements de pots-de-vin déclarés par service, 2024', 'Part des personnes en contact avec chaque service qui déclarent avoir payé un pot-de-vin dans les douze mois précédents.', ['afro', 'afrofield']),
@@ -51,6 +54,9 @@ COPY = {
         'recent': ('الإحالات الجنائية الواردة في تقارير المجلس الأعلى للحسابات', ('الفترة', 'القضايا', 'جهة الإحالة أو قيد المقارنة')),
         'recent_labels': {'gap': 'المجموع السنوي غير مستخرج', 'ministry': 'وزير العدل', 'transition': 'وزير العدل، قبل تغيير المسطرة', 'prosecution': 'رئاسة النيابة العامة', 'window': 'رئاسة النيابة العامة، فترة متداخلة'},
         'recent_note': 'تشير الشرطة إلى مجموع سنوي مفقود في البيانات المستخرجة. تُعرض الأشهر بصيغة السنة ثم الشهر.',
+        'overview': ('مدركات الفساد ومدفوعات الرشوة المصرّح بها في المغرب من 1994 إلى 2025',
+                     'تحدد استطلاعات الصحافة في 1994 و1998 عتبة تتجاوز 90% دون نسبة دقيقة. ولم تُتحقق الفترة المرجعية لإجابات 1998 بشأن تقديم شيء للحصول على حق أو امتياز. ويستند إصدار 2019 من باروميتر الفساد إلى مقابلات مايو 2018 في المغرب. وتمثل نقاط 2024 مستخدمي كل خدمة على حدة: الشرطة (39%)، والرعاية الصحية العمومية (37%)، والوثائق الإدارية (28%). ويشير الرسم إلى الاستبعاد في 2008 و2010 وغياب قياس قابل للمقارنة في 2025. وتشير الدرجة الأعلى في مؤشر المدركات إلى تصور أفضل للنزاهة.',
+                     'ثلاث لوحات على محور زمني مشترك. يفصل تغيير منهج المؤشر عام 2012 بين مقياسين من 10 ومن 100. وتُعرض نتائج الآراء والمدفوعات بحسب المسح. وتشير علامات التقاطع إلى مشاهدات مفقودة.'),
         'charts': {
             'cpi': ('مؤشر مدركات الفساد من 2012 إلى 2025', 'المقياس من صفر إلى مئة. وتشير الدرجة الأعلى إلى صورة أفضل عن نزاهة القطاع العام. المحور من 30 إلى 50.', ['cpiarchive', 'cpi']),
             'services': ('مدفوعات الرشوة المصرّح بها حسب الخدمة في 2024', 'نسبة من أفادوا بدفع رشوة من بين من تعاملوا مع كل خدمة خلال الاثني عشر شهراً السابقة.', ['afro', 'afrofield']),
@@ -67,6 +73,9 @@ COPY = {
         'recent': ('Criminal referrals in the Court of Accounts reports', ('Period', 'Cases', 'Recipient or limit')),
         'recent_labels': {'gap': 'Annual total not extracted', 'ministry': 'Minister of Justice', 'transition': 'Minister of Justice, before the procedure changed', 'prosecution': 'Presidency of the Public Prosecution', 'window': 'Presidency of the Public Prosecution, overlapping window'},
         'recent_note': 'A dash marks a missing annual total in the extracted data. Months use YYYY-MM format.',
+        'overview': ('Corruption perceptions and reported bribe payments in Morocco, 1994–2025',
+                     'The 1994 and 1998 press polls give only a lower bound of 90%. The 1998 questions about giving for a right or favour have no verified recall period. Morocco’s result in the 2019 GCB used May 2018 interviews. The three 2024 points are police (39%), public health care (37%) and government documents (28%), each among users of that service. The crosses flag excluded results in 2008 and 2010 and the absence of a comparable 2025 payment observation. A higher CPI score indicates a cleaner perceived public sector.',
+                     'Three panels share a timeline. The 2012 CPI break separates the original 0–10 and redesigned 0–100 scales. Public views and reported payments are shown by survey. Crosses mark missing observations.'),
         'charts': {
             'cpi': ('Corruption Perceptions Index, 2012–2025', 'Scale of 0 to 100. A higher score indicates a cleaner perceived public sector. The axis spans 30 to 50.', ['cpiarchive', 'cpi']),
             'services': ('Reported bribe payments by service, 2024', 'Share of respondents who had contact with each service and reported paying a bribe in the preceding 12 months.', ['afro', 'afrofield']),
@@ -74,6 +83,8 @@ COPY = {
         },
     },
 }
+OVERVIEW_REFS = ['earlypolls', 'legacycpi', 'periodcpi', 'cpimethod', 'cpi', 'earlygcbfigure',
+                 'urbanbarometer', 'contactgap', 'gcbfirst', 'gcbtrend', 'gcbdates', 'afrosdg', 'arabnine', 'afro']
 
 
 def content(lang):
@@ -181,6 +192,17 @@ def write_web(lang, title, subtitle, sections):
                     parts.append(f'<p>{escape(note)}</p>')
             elif line.startswith('@figure '):
                 figure = line.split()[1]
+                if figure == 'overview':
+                    caption, note, alt = copy['overview']
+                    parts.append(
+                        f'<figure id="perceptions-and-bribery"><h3>{escape(caption)}</h3>'
+                        f'<a href="{base}assets/{lang}-overview.png">'
+                        f'<img width="1500" height="1260" src="{base}assets/{lang}-overview.png" '
+                        f'alt="{escape(alt)}" loading="lazy"></a>'
+                        f'<figcaption>{escape(note)}{web_refs(OVERVIEW_REFS)}</figcaption>'
+                        f'<p><a href="{base}data/observations.csv" download>{copy["csv"]}</a></p></figure>'
+                    )
+                    continue
                 caption, note, refs = copy['charts'][figure]
                 parts.append(f'<figure><h3>{escape(caption)}</h3><img width="1440" height="605" '
                              f'src="{base}assets/{lang}-{figure}.png" alt="{escape(caption)}" loading="lazy">'
@@ -362,14 +384,19 @@ def write_word(lang, title, subtitle, sections):
                     doc.add_paragraph(note, 'Caption')
             elif line.startswith('@figure '):
                 figure = line.split()[1]
-                caption, note, keys = copy['charts'][figure]
+                if figure == 'overview':
+                    caption, note, alt = copy['overview']
+                    keys = OVERVIEW_REFS
+                else:
+                    caption, note, keys = copy['charts'][figure]
+                    alt = caption
                 p = doc.add_heading(caption, 2)
                 p.paragraph_format.keep_with_next = True
                 chart = doc.add_paragraph()
                 chart.paragraph_format.keep_with_next = True
                 chart.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 picture = chart.add_run().add_picture(str(ASSETS / f'{lang}-{figure}.png'), width=Cm(15.9))
-                picture._inline.docPr.set('descr', caption)
+                picture._inline.docPr.set('descr', alt)
                 notes.add(doc.add_paragraph(note, 'Caption'), keys)
             else:
                 p = doc.add_paragraph()

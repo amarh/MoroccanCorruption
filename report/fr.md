@@ -26,6 +26,8 @@ Les enquêtes auprès des ménages recueillent des opinions sur la prévalence o
 
 Les trois éditions reposent sur les mêmes fichiers numériques. Les années sans observation restent visibles. Les sources réunies ne permettent pas de calculer une série annuelle nationale continue avant 2012, un classement régional annuel comparable ou un coût national en pourcentage du PIB. Il faut des effectifs suffisants, des pondérations et des intervalles d’incertitude pour publier des résultats par groupe.
 
+@figure overview
+
 ## Avant 2000, les archives et les premiers sondages
 **Contrôle financier et foncier sous le Protectorat.** L’histoire institutionnelle de la Trésorerie décrit la vérification des registres tenus par les oumanas, chargés des recettes et dépenses publiques, avant le Protectorat. Le Bulletin officiel du 18 mai 1926 publie une modification du dahir de 1917 sur la comptabilité publique. Le texte précise qui pouvait délivrer sans frais un certificat aux héritiers pour certains petits paiements et quand une quittance était exigée. Ces règles peuvent être confrontées à des dossiers individuels. À Casablanca, l’inventaire du contrôle civil français signale les attributions de lots de culture (11MA/2/351, 1921–1950), les requêtes et plaintes concernant les colons (11MA/2/354, 1933–1945) et les terres collectives (11MA/2/360–368, 1912–1944). Ce sont des notices d’inventaire. Évaluer l’application des règles exigerait les dossiers eux-mêmes et le registre de l’ensemble des décisions. La zone espagnole et Tanger international relèvent d’autres fonds. [@treasuryarchive] [@bulletinarchive] [@casablancaarchive] [@protectoratearchive] [@tangierarchive]
 

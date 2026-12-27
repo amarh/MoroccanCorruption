@@ -26,6 +26,8 @@ Household surveys give two sorts of evidence. Questions about prevalence or safe
 
 Arabic, French and English editions draw from the same numerical files. All benchmark years are retained as published. Missing years are left open. The available evidence does not support a continuous pre-2012 national corruption series, a comparable annual regional ranking, or a national cost as a share of GDP. Subgroup rates need adequate sample sizes, survey weights and uncertainty intervals.
 
+@figure overview
+
 ## Before 2000: archives and early surveys
 **Financial oversight and land under the Protectorate.** The Treasury’s institutional history describes verification of the registers kept by the oumanas, the public revenue and expenditure agents, before the Protectorate. The Official Bulletin of 18 May 1926 publishes an amendment to the 1917 public-accounting dahir. It specifies who could issue a free certificate for heirs in certain small payments and when a receipt was required. These sources establish procedures that can be checked against case files. In the French civil-control inventory for Casablanca, 11MA/2/351 lists allotments of agricultural plots (1921–1950), 11MA/2/354 lists requests and complaints concerning settlers (1933–1945), and 11MA/2/360–368 concerns collective lands (1912–1944). These are catalogue descriptions. Measuring enforcement would require the underlying files and a register of all decisions. The French-zone record also leaves separate coverage gaps for the Spanish zone and international Tangier. [@treasuryarchive] [@bulletinarchive] [@casablancaarchive] [@protectoratearchive] [@tangierarchive]
 
