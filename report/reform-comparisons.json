@@ -1,0 +1,14 @@
+{
+  "1996": ["cpi_missing_before", "early_polls", "no_pair"],
+  "2002": ["legacy_index", "no_pair", "no_pair"],
+  "2007": ["legacy_index", "no_pair", "early_bribery"],
+  "2011": ["cpi_break", "no_pair", "early_bribery"],
+  "2013": [[2012, 2014], "no_baseline", "service_basket"],
+  "2015": [[2014, 2016], "no_baseline", [2015, 2018]],
+  "2017": [[2016, 2018], "no_baseline", "recall_overlap"],
+  "2018": [[2017, 2019], "late_baseline", "recall_overlap"],
+  "2021": [[2020, 2022], [2018, 2022], "payment_ends_early"],
+  "2022": [[2021, 2023], [2022, "2023–2024"], "payment_ends_early"],
+  "2023": [[2022, 2024], [2022, "2023–2024"], "payment_ends_early"],
+  "2025": ["no_later_year", "no_after_publication", "no_after_payment"]
+}

@@ -45,12 +45,16 @@ summary { cursor: pointer; color: var(--green); font-size: .92rem; font-weight: 
 table { border-collapse: collapse; margin-block-start: .5rem; width: 100%; font-size: .9rem; }
 th, td { padding: .3rem .55rem; border-bottom: 1px solid var(--rule); text-align: start; }
 thead th { background: #e9f1ec; }
+.reform-table { overflow-x: auto; margin-block-end: 1rem; }
+.reform-table th, .reform-table td { vertical-align: top; }
+.reform-table:focus-visible { outline: 2px solid #a3533a; outline-offset: 4px; }
 .refs { white-space: nowrap; }
 .refs a { padding-inline: .2em; text-decoration: none; font-weight: 700; }
 .sources { padding-inline-start: 1.4rem; overflow-wrap: anywhere; }
 .sources li { padding-inline-start: .2rem; margin-block: .5rem; scroll-margin-top: 1rem; }
 .sources li:target { background: #e4eee8; }
 @media (max-width: 710px) {
+  .reform-table table { min-width: 34rem; }
   .report { grid-template-columns: 1fr; gap: 1rem; padding-block-start: 1.2rem; }
   aside { position: static; }
   aside nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }

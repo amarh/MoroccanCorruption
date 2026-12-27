@@ -1,0 +1,80 @@
+{
+  "en": {
+    "title": "Perceptions and reported bribery before and after each reform",
+    "headers": [
+      "Reform or milestone",
+      "CPI score",
+      "Public perceptions",
+      "Reported bribery"
+    ],
+    "pp": "pp",
+    "flags": {
+      "cpi_missing_before": "No pre-reform CPI",
+      "early_polls": "Old polls lack verified comparability",
+      "no_pair": "No comparable pair",
+      "legacy_index": "Legacy CPI inputs changed",
+      "early_bribery": "2008 and 2010 results excluded",
+      "cpi_break": "2012 methodology break",
+      "no_baseline": "No pre-reform wave",
+      "service_basket": "Service coverage changed",
+      "recall_overlap": "2018 payment recall spans reform",
+      "late_baseline": "First wave was after promulgation",
+      "payment_ends_early": "Aggregate series ends before reform",
+      "no_later_year": "No later CPI year through 2025",
+      "no_after_publication": "2025 survey predates publication",
+      "no_after_payment": "No post-reform payment observation"
+    }
+  },
+  "fr": {
+    "title": "Perceptions et paiements de pots-de-vin avant et après chaque réforme",
+    "headers": [
+      "Réforme ou jalon",
+      "Score IPC",
+      "Opinion publique",
+      "Paiements déclarés"
+    ],
+    "pp": "pp",
+    "flags": {
+      "cpi_missing_before": "Aucun IPC antérieur",
+      "early_polls": "Comparabilité des anciens sondages non vérifiée",
+      "no_pair": "Aucune paire comparable",
+      "legacy_index": "Sources de l’ancien IPC variables",
+      "early_bribery": "Résultats de 2008 et 2010 exclus",
+      "cpi_break": "Rupture méthodologique en 2012",
+      "no_baseline": "Aucune vague antérieure",
+      "service_basket": "Services couverts différents",
+      "recall_overlap": "La période de rappel en 2018 chevauche la réforme",
+      "late_baseline": "Première vague après la promulgation",
+      "payment_ends_early": "La série agrégée s’arrête avant la réforme",
+      "no_later_year": "Aucun IPC d’une année ultérieure jusqu’en 2025",
+      "no_after_publication": "Enquête de 2025 antérieure à la publication",
+      "no_after_payment": "Aucun relevé des paiements après la réforme"
+    }
+  },
+  "ar": {
+    "title": "مدركات الفساد ومدفوعات الرشوة قبل كل إصلاح وبعده",
+    "headers": [
+      "الإصلاح أو المحطة",
+      "درجة مؤشر المدركات",
+      "الرأي العام",
+      "مدفوعات الرشوة"
+    ],
+    "pp": "نقطة مئوية",
+    "flags": {
+      "cpi_missing_before": "لا درجة للمؤشر قبل الإصلاح",
+      "early_polls": "لم يُتحقّق من قابلية مقارنة الاستطلاعات القديمة",
+      "no_pair": "لا قياسان قابلان للمقارنة",
+      "legacy_index": "تغيّرت مصادر المؤشر القديم",
+      "early_bribery": "استُبعدت نتائج 2008 و2010",
+      "cpi_break": "تغيّر المنهج في 2012",
+      "no_baseline": "لا موجة قبل الإصلاح",
+      "service_basket": "تغيّرت الخدمات المشمولة",
+      "recall_overlap": "فترة الاسترجاع في مسح 2018 تمتد على جانبي الإصلاح",
+      "late_baseline": "أول موجة بعد صدور القانون",
+      "payment_ends_early": "تنتهي السلسلة الإجمالية قبل الإصلاح",
+      "no_later_year": "لا قراءة من سنة لاحقة حتى 2025",
+      "no_after_publication": "مسح 2025 سبق نشر القانون",
+      "no_after_payment": "لا قياس للمدفوعات بعد الإصلاح"
+    }
+  }
+}

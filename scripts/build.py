@@ -20,6 +20,8 @@ ASSETS = DOCS / 'assets'
 SOURCES = json.loads((ROOT / 'report/sources.json').read_text(encoding='utf-8'))
 DATA = json.loads((ROOT / 'report/evidence.json').read_text(encoding='utf-8'))
 REFORMS = json.loads((ROOT / 'report/reforms.json').read_text(encoding='utf-8'))
+REFORM_WINDOWS = json.loads((ROOT / 'report/reform-comparisons.json').read_text(encoding='utf-8'))
+REFORM_COPY = json.loads((ROOT / 'report/reform-comparison-copy.json').read_text(encoding='utf-8'))
 NUMBERS = {key: number for number, key in enumerate(SOURCES, 1)}
 ROUTES = {'fr': '', 'ar': 'ar/', 'en': 'en/'}
 LANG_NAMES = {'fr': 'Français', 'ar': 'العربية', 'en': 'English'}
@@ -112,6 +114,34 @@ def content(lang):
 
 
 def chart_rows(key, lang):
+    if key == 'reform_comparison':
+        copy = REFORM_COPY[lang]
+        label_index = ('en', 'fr', 'ar').index(lang) + 1
+        cpi = dict(DATA['cpi'])
+        opinion = {period: value for metric, period, value, *_ in DATA['context'] + DATA['recent_context']
+                   if metric == 'arabbarometer_prevalence'}
+        payments = {period: value for metric, period, value, *_ in DATA['recent_context']
+                    if metric == 'gcb_service_bribery'}
+        rows = []
+        assert set(REFORM_WINDOWS) == {str(row[0]) for row in REFORMS}
+        for reform in REFORMS:
+            year, label = reform[0], reform[label_index]
+            cells = [f'{year} · {label}']
+            for index, (window, series) in enumerate(zip(REFORM_WINDOWS[str(year)], (cpi, opinion, payments), strict=True)):
+                if isinstance(window, str):
+                    cells.append(f'— {copy["flags"][window]}')
+                    continue
+                before, after = window
+                first, last = series[before], series[after]
+                delta = f'{last-first:+d}'.replace('-', '−')
+                unit = (' %' if lang == 'fr' else '%') if index else ''
+                period = f'{before} → {after}'
+                values = f'{first}{unit} → {last}{unit} ({delta})'
+                if lang == 'ar':
+                    period, values = f'\u2066{period}\u2069', f'\u2066{values}\u2069'
+                cells.append(f'{period}\n{values}' + (f' {copy["pp"]}' if index else ''))
+            rows.append(cells)
+        return copy['headers'], rows
     if key == 'recent':
         _, headers = COPY[lang]['recent']
         labels = COPY[lang]['recent_labels']
@@ -161,6 +191,8 @@ def web_body(value):
 
 
 def historical_table_refs(key):
+    if key == 'reform_comparison':
+        return ['cpiarchive', 'cpimethod', 'arab', 'arabeight', 'gcbtrend']
     if key == 'legacy':
         return [row[-1] for row in DATA['legacy_cpi']]
     if key == 'recent':
@@ -174,7 +206,8 @@ def web_table(key, lang):
     head = ''.join(f'<th scope="col">{escape(header)}</th>' for header in headers)
     body = ''.join(
         f'<tr><th scope="row"><bdi>{escape(str(label))}</bdi></th>'
-        + ''.join(f'<td><bdi>{escape(value)}</bdi></td>' for value in values) + '</tr>'
+        + ''.join('<td>' + '<br>'.join(f'<bdi>{escape(line)}</bdi>' for line in value.splitlines()) + '</td>'
+                  for value in values) + '</tr>'
         for label, *values in rows
     )
     return f'<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
@@ -197,9 +230,15 @@ def write_web(lang, title, subtitle, sections):
         for line in lines:
             if line.startswith('@table '):
                 table = line.split()[1]
-                caption = copy[table][0]
                 refs = web_refs(historical_table_refs(table))
-                parts.append(f'<h3>{escape(caption)}{refs}</h3>{web_table(table, lang)}')
+                if table == 'reform_comparison':
+                    caption = escape(REFORM_COPY[lang]['title'])
+                    parts.append(f'<h3 id="reform-comparison">{caption}{refs}</h3>'
+                                 '<div class="reform-table" role="region" tabindex="0" aria-labelledby="reform-comparison">'
+                                 f'{web_table(table, lang)}</div>')
+                else:
+                    caption = copy[table][0]
+                    parts.append(f'<h3>{escape(caption)}{refs}</h3>{web_table(table, lang)}')
                 if note := copy.get(f'{table}_note'):
                     parts.append(f'<p>{escape(note)}</p>')
             elif line.startswith('@figure '):
@@ -325,7 +364,7 @@ class Footnotes:
         self.part._blob = etree.tostring(self.root, encoding='UTF-8', xml_declaration=True, standalone=True)
 
 
-def word_table(doc, headers, rows, rtl):
+def word_table(doc, headers, rows, rtl, *, comparison=False):
     table = doc.add_table(rows=1, cols=len(headers))
     table.style = 'Light Shading Accent 1'
     table.rows[0]._tr.get_or_add_trPr().append(element('tblHeader'))
@@ -335,12 +374,22 @@ def word_table(doc, headers, rows, rtl):
         cell.text = header
     for row in rows:
         for cell, value in zip(table.add_row().cells, row):
-            cell.text = str(value)
+            text = str(value)
+            if comparison and rtl:
+                text = text.replace('\u2066', '\u200e').replace('\u2069', '\u200e')
+            cell.text = text
     for row in table.rows:
         row._tr.get_or_add_trPr().append(element('cantSplit'))
         for cell in row.cells:
             for paragraph in cell.paragraphs:
                 paragraph.paragraph_format.space_after = Pt(1)
+                if comparison:
+                    paragraph.paragraph_format.line_spacing = 1.05
+                    if rtl:
+                        paragraph._p.get_or_add_pPr().append(element('bidi'))
+                    for run in paragraph.runs:
+                        run.font.size = Pt(11)
+                        run._element.get_or_add_rPr().append(element('szCs', val=22))
 
 
 def write_word(lang, title, subtitle, sections):
@@ -389,10 +438,13 @@ def write_word(lang, title, subtitle, sections):
         for line in lines:
             if line.startswith('@table '):
                 table = line.split()[1]
-                heading = doc.add_heading(copy[table][0], 2)
+                caption = REFORM_COPY[lang]['title'] if table == 'reform_comparison' else copy[table][0]
+                heading = doc.add_heading(caption, 2)
+                if table == 'reform_comparison':
+                    heading.paragraph_format.page_break_before = True
                 notes.add(heading, historical_table_refs(table))
                 headers, rows = chart_rows(table, lang)
-                word_table(doc, headers, rows, rtl)
+                word_table(doc, headers, rows, rtl, comparison=table == 'reform_comparison')
                 if note := copy.get(f'{table}_note'):
                     doc.add_paragraph(note, 'Caption')
             elif line.startswith('@figure '):
@@ -416,6 +468,8 @@ def write_word(lang, title, subtitle, sections):
             else:
                 p = doc.add_paragraph()
                 plain = SOURCE_RE.sub('', line)
+                if rtl:
+                    plain = plain.replace('\u2066', '\u200e').replace('\u2069', '\u200e')
                 for index, piece in enumerate(plain.split('**')):
                     if piece:
                         p.add_run(piece).bold = index % 2 == 1
